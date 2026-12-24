@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>B.A Courier — Fast & Reliable Parcel Delivery in Bangladesh</title>
+<meta name="description" content="B.A Courier — দ্রুত, নিরাপদ ও নির্ভরযোগ্য পার্সেল ডেলিভারি সার্ভিস। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি ও লাইভ ট্র্যাকিং সুবিধা।" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+.font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Navbar -->
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+<div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+<a href="#" class="flex items-center gap-2.5">
+<span class="w-9 h-9 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center font-display font-extrabold text-sm">BA</span>
+<div>
+<span class="font-display text-lg font-extrabold text-slate-900 tracking-tight block leading-none">B.A Courier</span>
+<span class="text-[11px] text-slate-500">Express Delivery Service</span>
+</div>
+</a>
+<div class="flex items-center gap-2">
+<a href="#track" class="hidden sm:inline-block text-sm font-medium text-slate-700 hover:text-slate-900 px-3 py-2">Track Parcel</a>
+<a href="#book" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-semibold px-4 py-2 rounded-full transition">Book Delivery</a>
+</div>
+</div>
+</header>
+
+<!-- Hero Section -->
+<section class="bg-slate-900 text-white">
+<div class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+<div>
+<p class="text-amber-400 text-xs font-bold uppercase tracking-[0.2em] mb-3">Bangladesh Nationwide Logistics</p>
+<h1 class="font-display text-3xl md:text-5xl font-extrabold leading-tight mb-4">
+B.A Courier — দ্রুত ও নিরাপদ ডেলিভারি
+</h1>
+<p class="text-slate-300 text-sm md:text-base leading-relaxed mb-7">
+ই-কমার্স পার্সেল, ডকুমেন্ট ও হোম ডেলিভারির নির্ভরযোগ্য ঠিকানা। সময়মতো পিকআপ, ক্যাশ অন ডেলিভারি এবং সরাসরি WhatsApp সাপোর্ট।
+</p>
+<div class="flex flex-wrap gap-3">
+<a href="#book" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold px-6 py-3 rounded-full text-sm transition">
+Send a Parcel
+</a>
+<a href="#track" class="border border-slate-700 hover:border-slate-500 text-white font-medium px-6 py-3 rounded-full text-sm transition">
+Track Order
+</a>
+</div>
+</div>
+
+<!-- Quick Rate Card -->
+<div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-6 space-y-4">
+<h2 class="font-display text-lg font-bold text-white">Standard Delivery Rates</h2>
+<div class="space-y-3 text-sm">
+<div class="flex items-center justify-between bg-slate-900/70 px-4 py-3 rounded-xl">
+<span class="text-slate-200">Inside City / Local Zone (1 kg)</span>
+<span class="font-bold text-amber-400">৳60</span>
+</div>
+<div class="flex items-center justify-between bg-slate-900/70 px-4 py-3 rounded-xl">
+<span class="text-slate-200">Sub-District / Upazila (1 kg)</span>
+<span class="font-bold text-amber-400">৳100</span>
+</div>
+<div class="flex items-center justify-between bg-slate-900/70 px-4 py-3 rounded-xl">
+<span class="text-slate-200">Outside District / Nationwide (1 kg)</span>
+<span class="font-bold text-amber-400">৳120</span>
+</div>
+</div>
+<p class="text-xs text-slate-400">* অতিরিক্ত প্রতি কেজিতে চার্জ প্রযোজ্য হতে পারে।</p>
+</div>
+</div>
+</section>
+
+<!-- Tracking Section -->
+<section id="track" class="max-w-4xl mx-auto px-4 -mt-8 relative z-10">
+<div class="bg-white border border-slate-200 rounded-2xl shadow-lg p-5 md:p-6">
+<label for="tracking-input" class="block font-display font-bold text-slate-900 text-sm mb-2">
+Parcel Tracking (ট্র্যাকিং আইডি দিয়ে স্ট্যাটাস দেখুন)
+</label>
+<div class="flex flex-col sm:flex-row gap-2.5">
+<input id="tracking-input" type="text" placeholder="যেমন: BA-1024 বা BA-2048" class="flex-1 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-slate-900" />
+<button onclick="trackParcel()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition">
+Track Now
+</button>
+</div>
+<div id="tracking-result" class="mt-3 text-sm text-slate-600 hidden"></div>
+</div>
+</section>
+
+<!-- Services -->
+<section class="max-w-6xl mx-auto px-4 py-14">
+<div class="text-center max-w-xl mx-auto mb-10">
+<h2 class="font-display text-2xl md:text-3xl font-bold text-slate-900">Our Services</h2>
+<p class="text-slate-500 text-sm mt-1">ব্যবসা ও ব্যক্তিগত প্রয়োজনে সব ধরনের ডেলিভারি সমাধান</p>
+</div>
+<div class="grid md:grid-cols-3 gap-5">
+<div class="bg-white border border-slate-200 rounded-2xl p-6">
+<p class="text-xs font-bold uppercase text-amber-600 mb-2">01 • E-Commerce</p>
+<h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Cash on Delivery (COD)</h3>
+<p class="text-sm text-slate-600">ফেসবুক, ইনস্টাগ্রাম বা ওয়েবসাইটের অর্ডার দ্রুত ডেলিভারি ও নিরাপদ কালেকশন।</p>
+</div>
+<div class="bg-white border border-slate-200 rounded-2xl p-6">
+<p class="text-xs font-bold uppercase text-amber-600 mb-2">02 • Express</p>
+<h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Same / Next Day Pickup</h3>
+<p class="text-sm text-slate-600">নির্ধারিত ঠিকানা থেকে ডোর-টু-ডোর পিকআপ ও নির্ধারিত সময়ে ডেলিভারি।</p>
+</div>
+<div class="bg-white border border-slate-200 rounded-2xl p-6">
+<p class="text-xs font-bold uppercase text-amber-600 mb-2">03 • Business</p>
+<h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Merchant Support</h3>
+<p class="text-sm text-slate-600">রিটার্ন আপডেট, কাস্টমাইজড প্যাকিং হ্যান্ডলিং ও সরাসরি WhatsApp হেল্পলাইন।</p>
+</div>
+</div>
+</section>
+
+<!-- Booking Form Section -->
+<section id="book" class="max-w-4xl mx-auto px-4 pb-16">
+<div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
+<div class="mb-6">
+<h2 class="font-display text-2xl font-bold text-slate-900">Book a Parcel — B.A Courier</h2>
+<p class="text-sm text-slate-500 mt-1">ফর্ম পূরণ করলে স্বয়ংক্রিয়ভাবে চার্জ হিসাব হয়ে WhatsApp-এ বুকিং মেসেজ তৈরি হবে</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-4">
+<input id="sender-name" type="text" placeholder="প্রেরকের নাম / Merchant Name" class="border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-slate-900" />
+<input id="sender-phone" type="tel" placeholder="প্রেরকের মোবাইল (01XXXXXXXXX)" class="border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-slate-900" />
+<input id="receiver-name" type="text" placeholder="প্রাপকের নাম (Receiver Name)" class="border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-slate-900" />
+<input id="receiver-phone" type="tel" placeholder="প্রাপকের মোবাইল (01XXXXXXXXX)" class="border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-slate-900" />
+
+<select id="zone-rate" onchange="calculateCharge()" class="border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-slate-900">
+<option value="60">Inside City / Local Zone (৳60)</option>
+<option value="100">Sub-District / Upazila (৳100)</option>
+<option value="120" selected>Outside District / Nationwide (৳120)</option>
+</select>
+
+<input id="weight-kg" type="number" min="1" step="0.5" value="1" oninput="calculateCharge()" placeholder="ওজন (kg)" class="border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-slate-900" />
+
+<input id="cod-amount" type="number" min="0" value="0" placeholder="COD সংগ্রহের টাকা (৳,
