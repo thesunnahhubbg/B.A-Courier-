@@ -25,6 +25,7 @@
         </div>
       </a>
       <div class="flex items-center gap-2">
+        <a href="#bookings" class="hidden sm:inline-block text-sm font-medium text-slate-700 hover:text-slate-900 px-3 py-2">Bookings</a>
         <a href="#track" class="hidden sm:inline-block text-sm font-medium text-slate-700 hover:text-slate-900 px-3 py-2">Track Parcel</a>
         <a href="#book" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-semibold px-4 py-2 rounded-full transition">Book Delivery</a>
       </div>
@@ -40,7 +41,7 @@
           B.A Courier — দ্রুত ও নিরাপদ ডেলিভারি
         </h1>
         <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-7">
-          ই-কমার্স পার্সেল, ডকুমেন্ট ও হোম ডেলিভারির নির্ভরযোগ্য ঠিকানা। সময়মতো পিকআপ, ক্যাশ অন ডেলিভারি এবং সরাসরি WhatsApp সাপোর্ট।
+          ই-কমার্স পার্সেল, ডকুমেন্ট ও হোম ডেলিভারির নির্ভরযোগ্য ঠিকানা। সময়মতো পিকআপ, ক্যাশ অন ডেলিভারি এবং ওয়েবসাইটেই তাৎক্ষণিক বুকিং কনফার্মেশন।
         </p>
         <div class="flex flex-wrap gap-3">
           <a href="#book" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold px-6 py-3 rounded-full text-sm transition">
@@ -69,7 +70,7 @@
             <span class="font-bold text-amber-400">৳120</span>
           </div>
         </div>
-        <p class="text-xs text-slate-400">* অতিরিক্ত প্রতি কেজিতে চার্জ প্রযোজ্য হতে পারে।</p>
+        <p class="text-xs text-slate-400">* অতিরিক্ত প্রতি কেজিতে ৳20 চার্জ প্রযোজ্য।</p>
       </div>
     </div>
   </section>
@@ -81,7 +82,7 @@
         Parcel Tracking (ট্র্যাকিং আইডি দিয়ে স্ট্যাটাস দেখুন)
       </label>
       <div class="flex flex-col sm:flex-row gap-2.5">
-        <input id="tracking-input" type="text" placeholder="যেমন: BA-1024 বা BA-2048" class="flex-1 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-slate-900" />
+        <input id="tracking-input" type="text" placeholder="যেমন: BA-1024 বা আপনার বুক করা BA-XXXX" class="flex-1 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-slate-900" />
         <button onclick="trackParcel()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition">
           Track Now
         </button>
@@ -110,17 +111,17 @@
       <div class="bg-white border border-slate-200 rounded-2xl p-6">
         <p class="text-xs font-bold uppercase text-amber-600 mb-2">03 • Business</p>
         <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Merchant Support</h3>
-        <p class="text-sm text-slate-600">রিটার্ন আপডেট, কাস্টমাইজড প্যাকিং হ্যান্ডলিং ও সরাসরি WhatsApp হেল্পলাইন।</p>
+        <p class="text-sm text-slate-600">রিটার্ন আপডেট, কাস্টমাইজড প্যাকিং হ্যান্ডলিং ও সরাসরি হেল্পলাইন সাপোর্ট।</p>
       </div>
     </div>
   </section>
 
   <!-- Booking Form Section -->
-  <section id="book" class="max-w-4xl mx-auto px-4 pb-16">
+  <section id="book" class="max-w-4xl mx-auto px-4 pb-10">
     <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
       <div class="mb-6">
         <h2 class="font-display text-2xl font-bold text-slate-900">Book a Parcel — B.A Courier</h2>
-        <p class="text-sm text-slate-500 mt-1">ফর্ম পূরণ করলে স্বয়ংক্রিয়ভাবে চার্জ হিসাব হয়ে WhatsApp-এ বুকিং মেসেজ তৈরি হবে</p>
+        <p class="text-sm text-slate-500 mt-1">ফর্ম পূরণ করলে ওয়েবসাইটেই বুকিং সেভ হবে এবং ট্র্যাকিং রিসিপ্ট তৈরি হবে</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-4">
@@ -147,10 +148,29 @@
         <div class="text-sm text-slate-700">
           Estimated Delivery Charge: <strong id="estimated-charge" class="text-slate-950 text-base">৳120</strong>
         </div>
-        <button onclick="bookViaWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3 rounded-xl text-sm transition">
-          Confirm Booking via WhatsApp
+        <button onclick="bookOnWebsite()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-3 rounded-xl text-sm transition">
+          Confirm Booking on Website
         </button>
       </div>
+
+      <!-- Confirmation Receipt -->
+      <div id="booking-receipt" class="hidden mt-5 bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-sm text-slate-800"></div>
+    </div>
+  </section>
+
+  <!-- Saved Website Bookings -->
+  <section id="bookings" class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+        <div>
+          <h2 class="font-display text-xl font-bold text-slate-900">Recent Website Bookings</h2>
+          <p class="text-xs text-slate-500">এই ব্রাউজারে সংরক্ষিত বুকিং তালিকা (স্ট্যাটাস বদলানো ও কপি করার সুবিধা সহ)</p>
+        </div>
+        <button onclick="clearAllBookings()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 border border-rose-200 bg-rose-50 px-3 py-1.5 rounded-lg self-start sm:self-auto">
+          Clear List
+        </button>
+      </div>
+      <div id="bookings-list" class="space-y-3 text-sm text-slate-600"></div>
     </div>
   </section>
 
@@ -172,12 +192,25 @@
 
   <script>
     const COURIER_WHATSAPP = "8801782410548";
+    const STORAGE_KEY = "ba_courier_bookings_v1";
 
     const DEMO_TRACKING = {
       "BA-1024": "Picked up from hub • In transit to destination",
       "BA-2048": "Out for delivery • Rider assigned",
       "BA-3090": "Delivered successfully with COD collected"
     };
+
+    function getBookings() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveBookings(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
 
     function calculateCharge() {
       const baseRate = Number(document.getElementById("zone-rate").value);
@@ -188,24 +221,23 @@
       return totalCharge;
     }
 
-    function trackParcel() {
-      const code = document.getElementById("tracking-input").value.trim().toUpperCase();
-      const box = document.getElementById("tracking-result");
-      box.classList.remove("hidden");
-
-      if (!code) {
-        box.innerHTML = `<span class="text-amber-700 font-medium">অনুগ্রহ করে একটি ট্র্যাকিং আইডি লিখুন।</span>`;
-        return;
-      }
-
-      if (DEMO_TRACKING[code]) {
-        box.innerHTML = `<span class="inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-2 rounded-lg font-medium">${code}: ${DEMO_TRACKING[code]}</span>`;
-      } else {
-        box.innerHTML = `<span class="inline-block bg-slate-100 text-slate-700 px-3 py-2 rounded-lg"><strong>${code}</strong>-এর লাইভ আপডেটের জন্য WhatsApp হেল্পলাইনে (01782410548) যোগাযোগ করুন।</span>`;
-      }
+    function buildSummaryText(item) {
+      return [
+        `Booking Confirmed — B.A Courier`,
+        `Tracking ID: ${item.id}`,
+        `Status: ${item.status}`,
+        `Sender: ${item.senderName} (${item.senderPhone})`,
+        `Receiver: ${item.receiverName} (${item.receiverPhone})`,
+        `Address: ${item.address}`,
+        `Zone: ${item.zoneText}`,
+        `Weight: ${item.weight} kg`,
+        `Item: ${item.desc}`,
+        `COD: ৳${item.cod}`,
+        `Charge: ৳${item.charge}`
+      ].join("\n");
     }
 
-    function bookViaWhatsApp() {
+    function bookOnWebsite() {
       const senderName = document.getElementById("sender-name").value.trim();
       const senderPhone = document.getElementById("sender-phone").value.trim();
       const receiverName = document.getElementById("receiver-name").value.trim();
@@ -222,24 +254,133 @@
       const zoneSelect = document.getElementById("zone-rate");
       const zoneText = zoneSelect.options[zoneSelect.selectedIndex].text;
       const charge = calculateCharge();
+      const id = "BA-" + Math.floor(1000 + Math.random() * 9000);
 
-      const msg = [
-        `New Booking — B.A Courier`,
-        ``,
-        `Sender: ${senderName} (${senderPhone})`,
-        `Receiver: ${receiverName} (${receiverPhone})`,
-        `Address: ${address}`,
-        `Zone: ${zoneText}`,
-        `Weight: ${weight} kg`,
-        `Item: ${desc}`,
-        `COD Amount: ৳${cod}`,
-        `Estimated Charge: ৳${charge}`
-      ].join("\n");
+      const booking = {
+        id,
+        createdAt: new Date().toLocaleString("en-GB"),
+        status: "Booked on Website",
+        senderName,
+        senderPhone,
+        receiverName,
+        receiverPhone,
+        address,
+        zoneText,
+        weight,
+        desc,
+        cod,
+        charge
+      };
 
+      const bookings = getBookings();
+      bookings.unshift(booking);
+      saveBookings(bookings);
+
+      const receipt = document.getElementById("booking-receipt");
+      receipt.classList.remove("hidden");
+      receipt.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="font-display font-bold text-emerald-900 text-base">বুকিং সফলভাবে ওয়েবসাইটে সেভ হয়েছে!</p>
+            <p class="text-emerald-800 mt-0.5">Tracking ID: <strong>${booking.id}</strong> • Charge: <strong>৳${booking.charge}</strong> • COD: <strong>৳${booking.cod}</strong></p>
+            <p class="text-xs text-emerald-700 mt-1">${booking.receiverName} (${booking.receiverPhone}) — ${booking.address}</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="sendBookingWhatsApp('${booking.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-xl text-xs transition">
+              Send Copy to WhatsApp
+            </button>
+          </div>
+        </div>
+      `;
+
+      renderBookings();
+      receipt.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function sendBookingWhatsApp(id) {
+      const item = getBookings().find(b => b.id === id);
+      if (!item) return;
+      const msg = buildSummaryText(item);
       window.open(`https://wa.me/${COURIER_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
+    function updateStatus(id, status) {
+      const bookings = getBookings().map(b => b.id === id ? { ...b, status } : b);
+      saveBookings(bookings);
+      renderBookings();
+    }
+
+    function deleteBooking(id) {
+      const bookings = getBookings().filter(b => b.id !== id);
+      saveBookings(bookings);
+      renderBookings();
+    }
+
+    function clearAllBookings() {
+      if (!confirm("সব সেভ করা বুকিং মুছে ফেলতে চান?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      renderBookings();
+    }
+
+    function renderBookings() {
+      const container = document.getElementById("bookings-list");
+      const bookings = getBookings();
+
+      if (!bookings.length) {
+        container.innerHTML = `<div class="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-6 text-center text-slate-500">এখনও কোনো বুকিং সেভ হয়নি। উপরের ফর্ম থেকে বুক করলে এখানে দেখাবে।</div>`;
+        return;
+      }
+
+      container.innerHTML = bookings.map(b => `
+        <div class="border border-slate-200 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-slate-50/60">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-display font-bold text-slate-900">${b.id}</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold">${b.status}</span>
+              <span class="text-xs text-slate-400">${b.createdAt}</span>
+            </div>
+            <p class="text-slate-800 font-medium">${b.receiverName} (${b.receiverPhone}) — <span class="text-slate-600 font-normal">${b.address}</span></p>
+            <p class="text-xs text-slate-500">Sender: ${b.senderName} (${b.senderPhone}) • Item: ${b.desc} • Weight: ${b.weight}kg • COD: ৳${b.cod} • Charge: ৳${b.charge}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select onchange="updateStatus('${b.id}', this.value)" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white">
+              <option value="Booked on Website" ${b.status === "Booked on Website" ? "selected" : ""}>Booked on Website</option>
+              <option value="Picked up" ${b.status === "Picked up" ? "selected" : ""}>Picked up</option>
+              <option value="Out for delivery" ${b.status === "Out for delivery" ? "selected" : ""}>Out for delivery</option>
+              <option value="Delivered" ${b.status === "Delivered" ? "selected" : ""}>Delivered</option>
+            </select>
+            <button onclick="sendBookingWhatsApp('${b.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">WhatsApp</button>
+            <button onclick="deleteBooking('${b.id}')" class="bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-semibold">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function trackParcel() {
+      const code = document.getElementById("tracking-input").value.trim().toUpperCase();
+      const box = document.getElementById("tracking-result");
+      box.classList.remove("hidden");
+
+      if (!code) {
+        box.innerHTML = `<span class="text-amber-700 font-medium">অনুগ্রহ করে একটি ট্র্যাকিং আইডি লিখুন।</span>`;
+        return;
+      }
+
+      const saved = getBookings().find(b => b.id.toUpperCase() === code);
+      if (saved) {
+        box.innerHTML = `<span class="inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-2 rounded-lg font-medium">${saved.id}: ${saved.status} • Receiver: ${saved.receiverName} (${saved.receiverPhone}) • COD: ৳${saved.cod}</span>`;
+        return;
+      }
+
+      if (DEMO_TRACKING[code]) {
+        box.innerHTML = `<span class="inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-2 rounded-lg font-medium">${code}: ${DEMO_TRACKING[code]}</span>`;
+      } else {
+        box.innerHTML = `<span class="inline-block bg-slate-100 text-slate-700 px-3 py-2 rounded-lg"><strong>${code}</strong>-এর লাইভ আপডেটের জন্য হেল্পলাইনে (01782410548) যোগাযোগ করুন।</span>`;
+      }
+    }
+
     calculateCharge();
+    renderBookings();
   </script>
 </body>
 </html>
